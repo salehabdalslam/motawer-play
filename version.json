@@ -1,0 +1,72 @@
+{
+  "com.salehapps.madionia": {
+    "version": "1.2",
+    "versionCode": 3,
+    "page": "/app/madionia/"
+  },
+  "com.saleh.maqadeer": {
+    "version": "2.9.9",
+    "versionCode": 33,
+    "page": "/app/tabkhaty/"
+  },
+  "com.salehapps.justinegypt": {
+    "version": "1.2.7",
+    "versionCode": 60,
+    "page": "/app/today24/"
+  },
+  "com.salehapps.zelzal": {
+    "version": "1.5.20",
+    "versionCode": 30,
+    "page": "/app/zelzal/"
+  },
+  "com.salehapps.sos": {
+    "version": "1.3.17",
+    "versionCode": 23,
+    "page": "/app/nagda/"
+  },
+  "com.salehapps.taqseet": {
+    "version": "1.2",
+    "versionCode": 8,
+    "page": "/app/ahsebsah/"
+  },
+  "com.salehapps.roadhelp": {
+    "version": "1.30",
+    "versionCode": 30,
+    "page": "/app/roadhelp/"
+  },
+  "com.salehapps.motorbike2": {
+    "version": "1.0.1",
+    "versionCode": 2,
+    "page": "/app/motorbike/"
+  },
+  "com.salehapps.heavyhelp": {
+    "version": "1.0.3",
+    "versionCode": 4,
+    "page": "/app/heavyhelp/"
+  },
+  "com.salehapps.moasher": {
+    "version": "2.8.5",
+    "versionCode": 24,
+    "page": "/app/moasher/"
+  },
+  "com.salehapps.markets": {
+    "version": "1.7",
+    "versionCode": 8,
+    "page": "/app/markets/"
+  },
+  "com.saleh.hisn": {
+    "version": "1.5.1",
+    "versionCode": 8,
+    "page": "/app/hisn/"
+  },
+  "com.salehapps.ramadan": {
+    "version": "1.1.6",
+    "versionCode": 10,
+    "page": "/app/ramadan/"
+  },
+  "com.salehapps.motawerplay": {
+    "version": "1.0",
+    "versionCode": 1,
+    "page": "/app/motawer/"
+  }
+}

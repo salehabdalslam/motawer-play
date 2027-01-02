@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Motawer Play</title>
+<link rel="stylesheet" href="styles.css" />
+<style>html, body, #root { margin: 0; min-height: 100%; }
+body {
+    background: #f6f7fb;
+    color: #14161d;
+    --ds-page: #f6f7fb;
+    --ds-raised: #ffffff;
+    --ds-ink: #14161d;
+    --ds-ink-2: #5b6270;
+    --ds-ink-3: #7a8290;
+    --ds-hairline: rgba(16, 18, 26, 0.10);
+}
+
+/* top bar */
+.mp-top { padding: 0; margin: 0 0 18px; }
+
+.mp-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    direction: ltr;
+    padding: 6px 0 14px;
+}
+
+.mp-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #14161d; }
+.mp-logo { display: inline-flex; align-items: center; justify-content: center; }
+.mp-brand-name { font-size: 17px; font-weight: 800; letter-spacing: 0.01em; color: #14161d; }
+.mp-brand-img { display: block; height: 38px; width: auto; }
+
+.mp-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 5px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(16, 18, 26, 0.08);
+    -webkit-overflow-scrolling: touch;
+}
+
+.mp-nav-link {
+    flex: 0 0 auto;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #5b6270;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mp-nav-link:hover { color: #14161d; }
+
+.mp-nav-link.is-active {
+    background: rgba(124, 58, 237, 0.12);
+    color: #4c1d95;
+    font-weight: 700;
+}
+
+/* top block */
+.mp-top-block { display: flex; flex-direction: column; }
+
+/* hero banner */
+.mp-hero { margin: 2px 0 14px; text-align: start; }
+
+.mp-hero-banner {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 16px;
+    padding: 26px 20px 24px;
+    border-radius: 22px;
+    background: linear-gradient(140deg, #4c1d95 0%, #312e81 42%, #1d4ed8 78%, #0ea5e9 100%);
+}
+
+.mp-hero-glow {
+    position: absolute;
+    inset-inline-end: -30px;
+    top: -40px;
+    width: 170px;
+    height: 230px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.16);
+    transform: rotate(14deg);
+    filter: blur(1px);
+}
+
+.mp-title {
+    position: relative;
+    margin: 0;
+    font-size: 32px;
+    line-height: 42px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: #14161d;
+}
+
+.mp-sub {
+    position: relative;
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: #5b6270;
+}
+
+.mp-count {
+    position: relative;
+    display: inline-block;
+    margin: 14px 0 0;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 700;
+}
+
+/* search + chips */
+.mp-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 16px;
+    margin: 0 0 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(16, 18, 26, 0.10);
+}
+
+.mp-search-icon, .mp-search-mic { display: inline-flex; align-items: center; color: #7a8290; }
+
+.mp-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: #14161d;
+    font: inherit;
+    font-size: 15px;
+    text-align: start;
+}
+
+.mp-search-input::placeholder { color: #8b91a0; }
+
+.mp-chips {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 2px 0 8px;
+    margin: 0 0 18px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mp-chip-button {
+    flex: 0 0 auto;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--chip, #2563eb) 55%, transparent);
+    background: color-mix(in srgb, var(--chip, #2563eb) 12%, #ffffff);
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--chip, #2563eb) 78%, #000000);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mp-chip-button:nth-child(1) { --chip: #2563eb; }
+.mp-chip-button:nth-child(2) { --chip: #7c3aed; }
+.mp-chip-button:nth-child(3) { --chip: #ea580c; }
+.mp-chip-button:nth-child(4) { --chip: #059669; }
+.mp-chip-button:nth-child(5) { --chip: #0891b2; }
+.mp-chip-button:nth-child(6) { --chip: #db2777; }
+.mp-chip-button:nth-child(7) { --chip: #d97706; }
+
+.mp-chip-button.is-on {
+    background: var(--chip, #2563eb);
+    border-color: var(--chip, #2563eb);
+    color: #ffffff;
+}
+
+/* grid + cards */
+.mp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.mp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid rgba(16, 18, 26, 0.08);
+    border-radius: 18px;
+    background: #ffffff;
+}
+
+.mp-card .mp-free { display: none; }
+
+.mp-free {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(124, 58, 237, 0.12);
+    color: #6d28d9;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 700;
+}
+
+.mp-card-top {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 14px;
+    align-items: start;
+}
+
+.mp-card-icon { display: block; width: 64px; height: 64px; }
+
+.mp-card-icon img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: 1px solid rgba(16, 18, 26, 0.10);
+    background: #ffffff;
+    object-fit: contain;
+}
+
+.mp-card-icon img.mp-icon-clear,
+.mp-app-icon.mp-icon-clear { background: transparent; border-color: transparent; }
+
+.mp-card-head { min-width: 0; text-align: start; }
+
+.mp-card-name {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #14161d;
+    text-decoration: none;
+}
+
+.mp-card-name:hover { text-decoration: underline; }
+
+.mp-card-desc {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: #5b6270;
+}
+
+.mp-card-foot { display: flex; align-items: center; gap: 8px; }
+
+.mp-dl {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-height: 36px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mp-dl:not(.mp-dl-big) svg { display: none; }
+
+.mp-dl:hover { filter: brightness(1.08); }
+
+/* rating */
+.mp-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.mp-stars { display: inline-flex; gap: 1px; color: #d99a1f; }
+
+.mp-stars.is-empty { color: #aab0be; }
+
+.mp-star { display: inline-flex; }
+
+.mp-rating[data-rate] .mp-star { cursor: pointer; }
+
+.mp-rate-note { font-size: 12px; line-height: 18px; color: #b07d12; }
+
+.mp-rating-text {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ds-ink-2);
+}
+
+/* chips and size labels */
+.mp-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 18, 26, 0.12);
+    background: rgba(16, 18, 26, 0.04);
+    font-size: 12px;
+    line-height: 18px;
+    color: #4a5160;
+    white-space: nowrap;
+}
+
+.mp-size {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ds-ink-2);
+    white-space: nowrap;
+}
+
+/* app page */
+.mp-app-hero {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 4px 14px;
+    align-items: start;
+    margin: 0 0 14px;
+}
+
+.mp-app-icon {
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    border: 1px solid rgba(16, 18, 26, 0.10);
+    background: #ffffff;
+    object-fit: contain;
+}
+
+.mp-app-head { min-width: 0; text-align: start; }
+
+.mp-app-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: var(--ds-ink);
+}
+
+.mp-app-tag {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ds-ink-2);
+}
+
+.mp-app-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+}
+
+.mp-dl-big {
+    flex: 1 1 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.mp-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.mp-links .file-button { text-decoration: none; }
+
+.mp-contact { margin: 0 0 12px; font-size: 15px; line-height: 24px; }
+
+.mp-contact-link { color: #0f766e; }
+
+/* screenshots */
+.mp-shots {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mp-shot {
+    flex: 0 0 auto;
+    display: block;
+    height: 400px;
+    width: auto;
+    border-radius: 16px;
+    border: 1px solid var(--ds-hairline);
+    background: #ffffff;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 560px) {
+    .mp-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+
+@media (min-width: 880px) {
+    .mp-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+
+@media (min-width: 768px) {
+    .mp-title { font-size: 30px; line-height: 38px; }
+    .mp-shot { height: 480px; }
+}
+
+/* dark overrides for kit buttons inside the page */
+.mp-links .file-button {
+    background: #eef0f5;
+    border: 1px solid rgba(16, 18, 26, 0.12);
+    border-radius: 12px;
+    color: #14161d;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.mp-links .file-button:hover { background: #e4e7ee; }
+
+/* hero image banner */
+.mp-hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 16px;
+    border-radius: 22px;
+    border: 1px solid rgba(16, 18, 26, 0.08);
+}
+
+/* footer links (small text row at the end of the home page) */
+.mp-footer-links {
+    margin: 26px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 20px;
+    color: #5b6270;
+}
+
+.mp-footer-links a { color: #2563eb; text-decoration: none; }
+.mp-footer-links a:hover { text-decoration: underline; }
+.mp-footer-links .mp-sep { color: #aab0be; padding: 0 7px; }
+</style>
+</head>
+<body>
+<div id="root"><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="mp-top-block"><div class="mp-top"><div class="mp-top-row"><a href="./" class="mp-brand"><img class="mp-brand-img" src="assets/3LPU6HYR.png" alt="Motawer Play"/></a></div></div><img class="mp-hero-img" src="assets/M7RDTN3S.jpg" alt="Motawer Play — متجر تطبيقات أندرويد"/><div class="mp-search"><span class="mp-search-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" focusable="false"><circle cx="9" cy="9" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span><input class="mp-search-input" type="text" placeholder="دوّر على تطبيق" aria-label="دوّر على تطبيق" value=""/><span class="mp-search-mic" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" focusable="false"><rect x="7.4" y="2.6" width="5.2" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M4.8 9.4a5.2 5.2 0 0 0 10.4 0M10 14.6V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span></div><div class="mp-chips" role="group" aria-label="أقسام التطبيقات"><button type="button" class="mp-chip-button is-on" aria-pressed="true">الكل</button><button type="button" class="mp-chip-button" aria-pressed="false">أخبار</button><button type="button" class="mp-chip-button" aria-pressed="false">طبخ</button><button type="button" class="mp-chip-button" aria-pressed="false">مالية</button><button type="button" class="mp-chip-button" aria-pressed="false">أدوات</button><button type="button" class="mp-chip-button" aria-pressed="false">ألعاب</button><button type="button" class="mp-chip-button" aria-pressed="false">أمان</button></div></div><div id="mp-empty" style="display:none"><aside class="file-callout file-bar" data-tone="note"><span class="file-strong">مفيش نتيجة</span><span>مفيش تطبيق بالاسم ده في القسم ده. جرّب كلمة تانية أو اختار «الكل».</span></aside></div><div class="mp-grid"><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/madionia/" class="mp-card-icon" aria-label="صفحة دفتر المديونية"><img src="assets/P32QUGG7.png" alt="أيقونة دفتر المديونية"/></a><div class="mp-card-head"><a href="app/madionia/" class="mp-card-name">دفتر المديونية</a><div class="mp-rating" data-rating-pkg="com.salehapps.madionia" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">نفس الدفتر بشكل جديد: حساب كل واحد وتنبيه قبل الميعاد.</p></div></div><div class="mp-card-foot"><span class="mp-chip">مالية</span><span class="mp-size">5.6 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.madionia" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.madionia" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/madionia-1.2.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/tabkhaty/" class="mp-card-icon" aria-label="صفحة طبختي اليوم"><img src="assets/4C6WK6GR.png" alt="أيقونة طبختي اليوم"/></a><div class="mp-card-head"><a href="app/tabkhaty/" class="mp-card-name">طبختي اليوم</a><div class="mp-rating" data-rating-pkg="com.saleh.maqadeer" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">٣٠٠٠ وصفة مصرية بالمقادير وخطة أسبوع، من غير نت.</p></div></div><div class="mp-card-foot"><span class="mp-chip">طبخ</span><span class="mp-size">6.6 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.saleh.maqadeer" hidden=""></span><a class="mp-dl" data-dl-pkg="com.saleh.maqadeer" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/maqadeer-2.9.9.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/today24/" class="mp-card-icon" aria-label="صفحة Today 24"><img src="assets/WHDY47OM.png" alt="أيقونة Today 24"/></a><div class="mp-card-head"><a href="app/today24/" class="mp-card-name">Today 24</a><div class="mp-rating" data-rating-pkg="com.salehapps.justinegypt" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">آخر الأخبار وجرايد مصر والعالم في تطبيق واحد.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أخبار</span><span class="mp-size">6.3 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.justinegypt" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.justinegypt" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/today24-1.2.7.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/zelzal/" class="mp-card-icon" aria-label="صفحة مستشعر الزلزال"><img src="assets/Z2SUK4FE.png" alt="أيقونة مستشعر الزلزال"/></a><div class="mp-card-head"><a href="app/zelzal/" class="mp-card-name">مستشعر الزلزال</a><div class="mp-rating" data-rating-pkg="com.salehapps.zelzal" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">تنبيه بأي زلزال من المصادر الرسمية، بالقوة والخريطة.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أمان</span><span class="mp-size">6.3 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.zelzal" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.zelzal" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/zelzal-1.5.20.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/nagda/" class="mp-card-icon" aria-label="صفحة نجدة صامتة"><img src="assets/R2Y2LIL2.png" alt="أيقونة نجدة صامتة"/></a><div class="mp-card-head"><a href="app/nagda/" class="mp-card-name">نجدة صامتة</a><div class="mp-rating" data-rating-pkg="com.salehapps.sos" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">٣ دوسات على زرار الصوت تبعت مكانك لأهلك، من غير صوت.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أمان</span><span class="mp-size">6.7 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.sos" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.sos" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/najda-1.3.17.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/ahsebsah/" class="mp-card-icon" aria-label="صفحة أحسبه صح"><img src="assets/V2RKAKVR.png" alt="أيقونة أحسبه صح"/></a><div class="mp-card-head"><a href="app/ahsebsah/" class="mp-card-name">أحسبه صح</a><div class="mp-rating" data-rating-pkg="com.salehapps.taqseet" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">القسط الشهري والإجمالي قبل ما تشتري.</p></div></div><div class="mp-card-foot"><span class="mp-chip">مالية</span><span class="mp-size">5.3 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.taqseet" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.taqseet" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/ahsebsah-1.2.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/roadhelp/" class="mp-card-icon" aria-label="صفحة عطلان على الطريق – ملاكي"><img src="assets/VPJI5AS7.png" alt="أيقونة عطلان على الطريق – ملاكي"/></a><div class="mp-card-head"><a href="app/roadhelp/" class="mp-card-name">عطلان على الطريق – ملاكي</a><div class="mp-rating" data-rating-pkg="com.salehapps.roadhelp" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">عربيتك تعطل؟ دوسة واحدة واللي حواليك ييجوا يساعدوك.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أدوات</span><span class="mp-size">7.0 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.roadhelp" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.roadhelp" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/roadhelp-1.30-mlaki.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/motorbike/" class="mp-card-icon" aria-label="صفحة عطلان على الطريق – موتسكل"><img src="assets/IZ64QY3O.png" alt="أيقونة عطلان على الطريق – موتسكل"/></a><div class="mp-card-head"><a href="app/motorbike/" class="mp-card-name">عطلان على الطريق – موتسكل</a><div class="mp-rating" data-rating-pkg="com.salehapps.motorbike2" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">نفس فكرة عطلان على الطريق، بس للموتوسيكلات.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أدوات</span><span class="mp-size">7.4 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.motorbike2" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.motorbike2" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/motorbike2-1.0.1.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/heavyhelp/" class="mp-card-icon" aria-label="صفحة عطلان على الطريق – نقل تقيل"><img src="assets/WFJFOSV3.png" alt="أيقونة عطلان على الطريق – نقل تقيل"/></a><div class="mp-card-head"><a href="app/heavyhelp/" class="mp-card-name">عطلان على الطريق – نقل تقيل</a><div class="mp-rating" data-rating-pkg="com.salehapps.heavyhelp" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">نسخة النقل التقيل من عطلان على الطريق: عربية النقل تعطل، دوّس، والناس اللي حواليك يساعدوك.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أدوات</span><span class="mp-size">9.0 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.heavyhelp" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.heavyhelp" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/heavyhelp-1.0.3.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/moasher/" class="mp-card-icon" aria-label="صفحة مؤشرات"><img src="assets/DED4VXI4.png" alt="أيقونة مؤشرات"/></a><div class="mp-card-head"><a href="app/moasher/" class="mp-card-name">مؤشرات</a><div class="mp-rating" data-rating-pkg="com.salehapps.moasher" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">لوحة مؤشرات بتوريك أرقام البلد صعود وهبوط، بمصادر مذكورة على كل كارت.</p></div></div><div class="mp-card-foot"><span class="mp-chip">مالية</span><span class="mp-size">1.9 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.moasher" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.moasher" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/moasher-2.8.5.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/markets/" class="mp-card-icon" aria-label="صفحة بورصات العالم"><img src="assets/LQZPJQJP.png" alt="أيقونة بورصات العالم"/></a><div class="mp-card-head"><a href="app/markets/" class="mp-card-name">بورصات العالم</a><div class="mp-rating" data-rating-pkg="com.salehapps.markets" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">بورصات العالم في مكان واحد، مع ساعة GMT لكل سوق.</p></div></div><div class="mp-card-foot"><span class="mp-chip">مالية</span><span class="mp-size">1.0 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.markets" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.markets" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/worldmarkets-1.7.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/hisn/" class="mp-card-icon" aria-label="صفحة حصن المسلم"><img src="assets/F5UGYFTB.png" alt="أيقونة حصن المسلم"/></a><div class="mp-card-head"><a href="app/hisn/" class="mp-card-name">حصن المسلم</a><div class="mp-rating" data-rating-pkg="com.saleh.hisn" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">أذكار وأدعية ومواقيت الصلاة، بدون إعلانات، ويعمل من غير إنترنت.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أدوات</span><span class="mp-size">0.1 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.saleh.hisn" hidden=""></span><a class="mp-dl" data-dl-pkg="com.saleh.hisn" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/hisn-1.5.1.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/ramadan/" class="mp-card-icon" aria-label="صفحة شهر رمضان"><img class="mp-icon-clear" src="assets/GCG5I4DR.png" alt="أيقونة شهر رمضان"/></a><div class="mp-card-head"><a href="app/ramadan/" class="mp-card-name">شهر رمضان</a><div class="mp-rating" data-rating-pkg="com.salehapps.ramadan" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">مواقيت الصلاة والإمساك والإفطار، والقرآن والأذكار والأحاديث.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أدوات</span><span class="mp-size">5.9 ميجا</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.ramadan" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.ramadan" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/ramadan-1.1.6.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article><article class="mp-card"><span class="mp-free">مجاني</span><div class="mp-card-top"><a href="app/motawer/" class="mp-card-icon" aria-label="صفحة متجر مطور Play"><img src="assets/5VE7KNUL.png" alt="أيقونة متجر مطور Play"/></a><div class="mp-card-head"><a href="app/motawer/" class="mp-card-name">متجر مطور Play</a><div class="mp-rating" data-rating-pkg="com.salehapps.motawerplay" aria-hidden="true"><span class="mp-stars is-empty" aria-hidden="true"><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span><span class="mp-star"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" fill-opacity="0.28"></path><path class="mp-star-fill" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="currentColor" style="clip-path:inset(0 100% 0 0)"></path></svg></span></span><span class="mp-rating-text">مفيش تقييمات</span><span class="mp-rate-note" hidden=""></span></div><p class="mp-card-desc">كل تطبيقاتي في مكان واحد، وأحدث نسخة لكل تطبيق.</p></div></div><div class="mp-card-foot"><span class="mp-chip">أدوات</span><span class="mp-size">493 كيلو</span><span class="mp-size mp-dl-count" data-dl-count="com.salehapps.motawerplay" hidden=""></span><a class="mp-dl" data-dl-pkg="com.salehapps.motawerplay" href="https://github.com/salehabdalslam/saleh-apps/releases/download/v1/motawer-play-1.0.apk" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4.5 13.5v1.2A1.8 1.8 0 0 0 6.3 16.5h7.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span>تثبيت</span></a></div></article></div><footer class="file-closing">التطبيقات كلها أندرويد ومجانية. زرار «تثبيت» بيثبّت التطبيق على طول، ولو التليفون سأل، اسمح بالتثبيت من مصادر غير معروفة.</footer><p class="mp-footer-links"><a href="games/">الألعاب</a><span class="mp-sep" aria-hidden="true">·</span><a href="about/">عن صالح</a><span class="mp-sep" aria-hidden="true">·</span><a href="contact/">تواصل</a></p></main></div>
+<script>(function () {
+  var norm = function (value) {
+    return String(value || '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/[\u064B-\u0652]/g, '')
+      .toLowerCase()
+      .trim();
+  };
+  var input = document.querySelector('.mp-search input');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.mp-chip-button'));
+  var grid = document.querySelector('.mp-grid');
+  var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.mp-card')) : [];
+  var empty = document.getElementById('mp-empty');
+  var data = cards.map(function (card) {
+    var name = card.querySelector('.mp-card-name');
+    var desc = card.querySelector('.mp-card-desc');
+    var chip = card.querySelector('.mp-chip');
+    return {
+      card: card,
+      text: norm([name && name.textContent, desc && desc.textContent, chip && chip.textContent].join(' ')),
+      category: chip ? chip.textContent.trim() : ''
+    };
+  });
+  var active = 'الكل';
+  var apply = function () {
+    var q = norm(input ? input.value : '');
+    var shown = 0;
+    data.forEach(function (item) {
+      var show = (active === 'الكل' || item.category === active) && (!q || item.text.indexOf(q) !== -1);
+      item.card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    if (grid) grid.style.display = shown ? '' : 'none';
+    if (empty) empty.style.display = shown ? 'none' : '';
+  };
+  if (input) input.addEventListener('input', apply);
+  chips.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      active = btn.textContent.trim();
+      chips.forEach(function (other) {
+        var on = other === btn;
+        other.classList.toggle('is-on', on);
+        other.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+})();
+</script>
+<script>(function () {
+  var KEY = 'AIzaSyBg9i9-VGBZg9Q7adajHI7qPiBhSC84XBc';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/atlan-altareeq/databases/(default)/documents';
+  var ENDPOINT = BASE + '/store_ratings?pageSize=200&key=' + KEY;
+  var COUNTS_ENDPOINT = BASE + '/download_counts?pageSize=200&key=' + KEY;
+  var COMMIT = BASE + ':commit?key=' + KEY;
+  var DOC = 'projects/atlan-altareeq/databases/(default)/documents/download_counts/';
+
+  var num = function (field) {
+    if (!field) return 0;
+    var raw = field.integerValue;
+    if (raw === undefined || raw === null) raw = field.doubleValue;
+    if (raw === undefined || raw === null) raw = field.value;
+    var n = Number(raw);
+    return isFinite(n) && n > 0 ? n : 0;
+  };
+
+  /* ---------------- ratings ---------------- */
+
+  var ratingNodes = Array.prototype.slice.call(document.querySelectorAll('[data-rating-pkg]'));
+  var ratings = {};
+
+  var paintStars = function (node, avg) {
+    var stars = node.querySelector('.mp-stars');
+    if (!stars) return;
+    if (avg) stars.classList.remove('is-empty');
+    else stars.classList.add('is-empty');
+    var starEls = stars.querySelectorAll('.mp-star');
+    for (var i = 0; i < starEls.length; i++) {
+      var fill = avg ? Math.max(0, Math.min(1, avg - i)) : 0;
+      var layer = starEls[i].querySelector('.mp-star-fill');
+      if (layer) layer.style.clipPath = 'inset(0 ' + (100 - fill * 100) + '% 0 0)';
+    }
+  };
+
+  var paintRating = function (node, rec) {
+    var avg = rec && rec.count ? rec.total / rec.count : 0;
+    paintStars(node, avg);
+    var text = node.querySelector('.mp-rating-text');
+    if (text) {
+      text.textContent = avg
+        ? (Math.round(avg * 10) / 10).toFixed(1) + ' (' + rec.count + ')'
+        : 'مفيش تقييمات';
+    }
+  };
+
+  var note = function (node, message) {
+    var el = node.querySelector('.mp-rate-note');
+    if (!el) return;
+    el.textContent = message;
+    el.hidden = !message;
+  };
+
+  var applyRatings = function (map) {
+    ratingNodes.forEach(function (node) {
+      var pkg = node.getAttribute('data-rating-pkg');
+      ratings[pkg] = map[pkg] || { total: 0, count: 0 };
+      paintRating(node, ratings[pkg]);
+    });
+  };
+
+  if (ratingNodes.length) {
+    fetch(ENDPOINT, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var map = {};
+        (data.documents || []).forEach(function (doc) {
+          var pkg = (doc.name || '').split('/').pop();
+          var fields = doc.fields || {};
+          var total = num(fields.total);
+          var count = num(fields.count);
+          if (pkg && count > 0) map[pkg] = { total: total, count: count };
+        });
+        applyRatings(map);
+      })
+      .catch(function () {
+        /* keep the empty state: never invent a rating */
+      });
+  }
+
+  /* ---------------- auth ---------------- */
+
+  var auth = function () {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('mp_anon') || 'null'); } catch (e) { saved = null; }
+    if (saved && saved.id && saved.exp > Date.now() + 60000) return Promise.resolve(saved.id);
+
+    var remember = function (id, refresh, seconds) {
+      var rec = { id: id, refresh: refresh, exp: Date.now() + (Number(seconds) || 3600) * 1000 };
+      try { localStorage.setItem('mp_anon', JSON.stringify(rec)); } catch (e) {}
+      return id;
+    };
+
+    var signUp = function () {
+      return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{"returnSecureToken":true}'
+      }).then(function (r) {
+        if (!r.ok) throw new Error('signup ' + r.status);
+        return r.json();
+      }).then(function (d) {
+        return remember(d.idToken, d.refreshToken, d.expiresIn);
+      });
+    };
+
+    if (saved && saved.refresh) {
+      return fetch('https://securetoken.googleapis.com/v1/token?key=' + KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(saved.refresh)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('refresh ' + r.status);
+        return r.json();
+      }).then(function (d) {
+        return remember(d.id_token, d.refresh_token, d.expires_in);
+      }).catch(function () {
+        try { localStorage.removeItem('mp_anon'); } catch (e) {}
+        return signUp();
+      });
+    }
+    return signUp();
+  };
+
+  /* ---------------- rating a star ---------------- */
+
+  var voteKey = function (pkg) { return 'mp_vote_' + pkg; };
+
+  var myVote = function (pkg) {
+    try { return Number(localStorage.getItem(voteKey(pkg)) || 0); } catch (e) { return 0; }
+  };
+
+  var saveVote = function (pkg, stars) {
+    try { localStorage.setItem(voteKey(pkg), String(stars)); } catch (e) {}
+  };
+
+  var submitRating = function (node, pkg, stars) {
+    var already = myVote(pkg);
+    if (already) {
+      note(node, 'تقييمك مسجل قبل كده: ' + already + ' من ٥');
+      return;
+    }
+    note(node, 'بيتسجل...');
+    auth().then(function (token) {
+      var url = BASE + '/store_ratings/' + encodeURIComponent(pkg) +
+        '?updateMask.fieldPaths=stars&updateMask.fieldPaths=at&key=' + KEY;
+      var body = {
+        fields: {
+          stars: { integerValue: String(stars) },
+          at: { timestampValue: new Date().toISOString() }
+        }
+      };
+      return fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('vote ' + res.status);
+        return fetch(COMMIT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({
+            writes: [{
+              transform: {
+                document: 'projects/atlan-altareeq/databases/(default)/documents/store_ratings/' + pkg,
+                fieldTransforms: [
+                  { fieldPath: 'total', increment: { integerValue: String(stars) } },
+                  { fieldPath: 'count', increment: { integerValue: '1' } }
+                ]
+              }
+            }]
+          })
+        });
+      }).then(function (res) {
+        if (!res.ok) throw new Error('count ' + res.status);
+        saveVote(pkg, stars);
+        var rec = ratings[pkg] || { total: 0, count: 0 };
+        ratings[pkg] = { total: rec.total + stars, count: rec.count + 1 };
+        paintRating(node, ratings[pkg]);
+        note(node, 'شكرًا، تقييمك اتسجل: ' + stars + ' من ٥');
+      });
+    }).catch(function () {
+      note(node, 'مش عارفين نسجّل التقييم دلوقتي، جرّب تاني بعد شوية');
+    });
+  };
+
+  ratingNodes.forEach(function (node) {
+    if (!node.getAttribute('data-rate')) return;
+    var pkg = node.getAttribute('data-rating-pkg');
+    var stars = node.querySelectorAll('.mp-star');
+    Array.prototype.forEach.call(stars, function (star) {
+      var value = Number(star.getAttribute('data-v'));
+      if (!value) return;
+      var fire = function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        submitRating(node, pkg, value);
+      };
+      star.addEventListener('click', fire);
+      star.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') fire(event);
+      });
+    });
+  });
+
+  /* ---------------- install counters ---------------- */
+
+  var countNodes = Array.prototype.slice.call(document.querySelectorAll('[data-dl-count]'));
+  var current = {};
+
+  var digits = function (n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+
+  var label = function (n) {
+    if (n === 0) return 'مفيش تحميلات';
+    if (n === 1) return 'تحميل واحد';
+    if (n === 2) return 'تحميلين';
+    if (n >= 3 && n <= 10) return digits(n) + ' تحميلات';
+    return digits(n) + ' تحميل';
+  };
+
+  var show = function (pkg, n) {
+    current[pkg] = n;
+    countNodes.forEach(function (node) {
+      if (node.getAttribute('data-dl-count') !== pkg) return;
+      node.textContent = label(n);
+      node.hidden = false;
+    });
+  };
+
+  if (countNodes.length) {
+    fetch(COUNTS_ENDPOINT, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var map = {};
+        (data.documents || []).forEach(function (doc) {
+          var pkg = (doc.name || '').split('/').pop();
+          var fields = doc.fields || {};
+          if (pkg) map[pkg] = num(fields.count);
+        });
+        countNodes.forEach(function (node) {
+          show(node.getAttribute('data-dl-count'), map[node.getAttribute('data-dl-count')] || 0);
+        });
+      })
+      .catch(function () {
+        /* counter unavailable: leave it hidden rather than show a made-up number */
+      });
+  }
+
+  var bumped = function (pkg, res) {
+    if (res && res.ok) {
+      if (typeof current[pkg] === 'number') show(pkg, current[pkg] + 1);
+      return;
+    }
+    if (res && res.status === 404) {
+      /* first ever press for this app: create the counter at 1 */
+      auth().then(function (token) {
+        return fetch(BASE + '/download_counts/' + encodeURIComponent(pkg) + '?key=' + KEY, {
+          method: 'PATCH',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ fields: { count: { integerValue: '1' } } })
+        });
+      }).then(function (r2) {
+        if (r2 && r2.ok && typeof current[pkg] === 'number') show(pkg, current[pkg] + 1);
+      }).catch(function () {});
+    }
+  };
+
+  var bump = function (pkg) {
+    auth().then(function (token) {
+      return fetch(COMMIT, {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          writes: [{
+            transform: {
+              document: DOC + pkg,
+              fieldTransforms: [{ fieldPath: 'count', increment: { integerValue: '1' } }]
+            }
+          }]
+        })
+      });
+    }).then(function (res) {
+      bumped(pkg, res);
+    }).catch(function () {
+      /* a failed count must never block the download */
+    });
+  };
+
+  document.addEventListener('click', function (event) {
+    var node = event.target;
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-dl-pkg')) {
+        bump(node.getAttribute('data-dl-pkg'));
+        return;
+      }
+      node = node.parentNode;
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
